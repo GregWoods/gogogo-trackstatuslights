@@ -30,7 +30,7 @@ Strip pins can be any GPIO from 0 to 23 except 8, 9, 12 and 13. The two strips m
 - Because the charger sits after the switch, **USB only charges the cell while the switch is on**. With the switch off, USB powers the ESP32 but the cell is isolated.
 - The strips run straight from the cell side, not from the 3V3 pin.
 - Fit the planned battery divider on the switched side as well, so it doesn't drain the cell while the lights are off.
-- The DW01A + 8205A protection board was planned to go between the cell and the switch. Whether it's fitted in this build hasn't been confirmed yet.
+- A protection PCB sits between the cell and the switch. It is a 30 × 3.8 mm strip board of the kind made for small pouch/prismatic cells, glued to the flat base of the battery holder (see `hardware/enclosure/prompts.md` §13). It gives the over-discharge cutoff the ESP32 board lacks. Its overcurrent trip is probably low (1 to 3 A is typical), which is well above this load.
 - As far as anyone has confirmed, the board has no over-discharge cutoff, so treat it as unprotected. The protection board goes inline in the wiring, not wrapped around the cell.
 - Strip brightness is deliberately kept low in firmware (`STRIP_BRIGHTNESS = 64`).
 

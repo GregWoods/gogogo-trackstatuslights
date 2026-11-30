@@ -9,7 +9,7 @@ F1-style start lights for the Scalextric Dunlop bridge. Two 5-LED bars, one on e
 | `firmware/bringup/` | Small test sketches used while bringing up the board. |
 | `electrical/` | Wiring, pin map and parts list. |
 | `hardware/enclosure/` | OpenSCAD sources for the light bars and control box, plus the design history (`prompts.md`). |
-| `docs/` | How the lights talk to the lap counter. |
+| `docs/` | How the lights talk to the lap counter (`mqtt.md`), and lessons and ideas for the next version (`mk2.md`). |
 
 ## Build and flash
 

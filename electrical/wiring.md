@@ -14,15 +14,23 @@
 
 Strip pins can be any GPIO from 0 to 23 except 8, 9, 12 and 13. The two strips must use different pins. Each strip can be inverted (reversed in direction) on the settings page.
 
-## Power path (planned)
+## Power path (as built)
 
 ```
-18650 ─ DW01A + 8205A protection board ─ slide switch ─┬─ BAT pads (onboard linear charger + 3V3 regulator)
-                                                        ├─ strip 1 +V / strip 2 +V
-                                                        └─ voltage divider → ADC pin
+                 DPDT slide switch
+18650 + ───────── pole 1 ──┬── ESP32 BAT+ (onboard linear charger + 3V3 regulator)
+                           ├── strip 1 +V
+                           └── strip 2 +V
+18650 − ───────── pole 2 ──┬── ESP32 BAT− / GND
+                           ├── strip 1 GND
+                           └── strip 2 GND
 ```
 
+- The switch is DPDT and breaks **both** + and −. Its two output terminals are the star junction: all three outgoing pairs (ESP32 and the two light pods) are soldered directly to them, so the build needs no veroboard or heat-shrunk splices.
+- Because the charger sits after the switch, **USB only charges the cell while the switch is on**. With the switch off, USB powers the ESP32 but the cell is isolated.
 - The strips run straight from the cell side, not from the 3V3 pin.
+- Fit the planned battery divider on the switched side as well, so it doesn't drain the cell while the lights are off.
+- The DW01A + 8205A protection board was planned to go between the cell and the switch. Whether it's fitted in this build hasn't been confirmed yet.
 - As far as anyone has confirmed, the board has no over-discharge cutoff, so treat it as unprotected. The protection board goes inline in the wiring, not wrapped around the cell.
 - Strip brightness is deliberately kept low in firmware (`STRIP_BRIGHTNESS = 64`).
 

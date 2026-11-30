@@ -1,0 +1,4 @@
+secrets.h
+build/
+hardware/enclosure/out/*
+!hardware/enclosure/out/.gitkeep

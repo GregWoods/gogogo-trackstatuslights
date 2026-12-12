@@ -806,6 +806,9 @@ void setup() {
   showStripTestPattern();
 
   WiFi.mode(WIFI_STA);
+  // No modem sleep (on by default): the radio naps between beacons, so the router holds back MQTT
+  // messages and the start lights lag the browser by up to ~0.9 s. Costs some battery life.
+  WiFi.setSleep(false);
   prefs.begin("wifi", false);
   WiFi.setHostname(HOSTNAME);
 

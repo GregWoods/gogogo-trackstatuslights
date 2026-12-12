@@ -22,7 +22,7 @@ arduino-cli compile --upload -p COM5 \
 
 `CDCOnBoot=cdc` is required: the board uses the C6's native USB, so without it Serial and Improv never reach the PC. `--libraries libraries` lets the sketch find the shared Improv code. If the upload fails, check the port with `arduino-cli board list`.
 
-First-time Wi-Fi setup uses https://www.improv-wifi.com in Chrome or Edge, over USB. Once the board is connected, its settings page is at http://trackstatuslights.local/.
+To set up Wi-Fi, or move the lights to a different network, use https://www.improv-wifi.com in Chrome or Edge, over USB. There is no need to reset the board first: the new network replaces the saved one. Once the board is connected, its settings page is at http://trackstatuslights.local/.
 
 ## Enclosure
 
